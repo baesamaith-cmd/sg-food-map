@@ -30,6 +30,7 @@
       .place .meta, .place a { font-size: 11px; }
       #map { height: 62dvh; min-height: 420px; }
     }
+    .place.is-active { border-color: #111827; box-shadow: 0 12px 28px rgba(17,24,39,0.14); }
     @media (max-width: 560px) {
       .layout { grid-template-rows: auto 1fr; }
       .sidebar { max-height: 34dvh; padding: 12px; }
@@ -131,15 +132,22 @@
     ];
 
     const list = document.getElementById('list');
+    const listItems = [];
     places.forEach((place, index) => {
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type = 'button';
       item.className = 'place';
+      item.style.width = '100%';
+      item.style.textAlign = 'left';
+      item.style.cursor = 'pointer';
+      item.style.font = 'inherit';
       item.innerHTML = `
         <strong>${index + 1}. ${place.emoji} ${place.name}</strong>
         <div class="meta">${place.address}</div>
         <a href="${place.url}" target="_blank" rel="noopener noreferrer">원본 링크 열기</a>
       `;
       list.appendChild(item);
+      listItems.push(item);
     });
 
     const map = L.map('map', { zoomControl: false });
@@ -150,6 +158,7 @@
     }).addTo(map);
 
     const bounds = [];
+    const markers = [];
     const groups = new Map();
 
     places.forEach((place, index) => {
@@ -194,7 +203,28 @@
           ${place.address}<br/>
           <a href="${place.url}" target="_blank" rel="noopener noreferrer">원본 링크</a>
         `);
+        marker.on('click', () => {
+          listItems.forEach((el) => el.classList.remove('is-active'));
+          if (listItems[index]) {
+            listItems[index].classList.add('is-active');
+            listItems[index].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+        markers[index] = marker;
         bounds.push([lat, lng]);
+      });
+    });
+
+    listItems.forEach((item, index) => {
+      item.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        listItems.forEach((el) => el.classList.remove('is-active'));
+        item.classList.add('is-active');
+        const marker = markers[index];
+        if (marker) {
+          map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 16), { duration: 0.5 });
+          marker.openPopup();
+        }
       });
     });
 

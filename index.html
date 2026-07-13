@@ -14,6 +14,9 @@
     .place { padding: 10px 12px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-radius: 14px; background: rgba(255,255,255,0.92); box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
     .place strong { display: block; font-size: 14px; margin-bottom: 4px; }
     .place .meta { font-size: 12px; color: #666; margin-bottom: 6px; }
+    .place .dish { font-size: 12px; color: #111827; font-weight: 600; margin-bottom: 4px; }
+    .place .desc { font-size: 11px; color: #4b5563; line-height: 1.45; margin-bottom: 8px; }
+    .place img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; margin-bottom: 8px; background: #e5e7eb; }
     .place a { font-size: 12px; color: #2563eb; text-decoration: none; word-break: break-all; }
     .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 12px 30px rgba(15,23,42,0.18); }
     .leaflet-popup-content { font-size: 13px; line-height: 1.5; }
@@ -80,6 +83,9 @@
         address: '70 Zion Rd #01-04, Singapore 247792',
         lat: 1.29222,
         lng: 103.83130,
+        dish: 'Big Prawn Noodle',
+        description: '새우 육수의 단맛과 진한 감칠맛이 강한 스타일. 국물이 메인인 집.',
+        photo: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/yKcwgC6Q2yAiGeeQ6?g_st=aw'
       },
       {
@@ -88,6 +94,9 @@
         address: '70 Zion Rd #01-17, Singapore 247792',
         lat: 1.29208,
         lng: 103.83150,
+        dish: 'Fried Kway Teow',
+        description: '불향이 핵심인 볶음 꾸에띠아오 스타일. 달큰하고 진한 소스감이 포인트.',
+        photo: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/eraJyykXkcTS7XRg6?g_st=aw'
       },
       {
@@ -96,6 +105,9 @@
         address: '85 Redhill Ln #01-07, Singapore 150085',
         lat: 1.28784,
         lng: 103.81811,
+        dish: 'Lor Mee',
+        description: '걸쭉한 소스와 식초, 마늘, 칠리 조합이 중요한 전형적인 로미 스타일.',
+        photo: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/Nd6F8prQqY9egWr88?g_st=aw'
       },
       {
@@ -104,6 +116,9 @@
         address: '2 Adam Rd #01-14, Singapore 289876',
         lat: 1.32446,
         lng: 103.81402,
+        dish: 'Nasi Lemak',
+        description: '코코넛 향 밥, 삼발, 바삭한 반찬 조합이 핵심인 말레이식 국민 메뉴.',
+        photo: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/kzJKLfL7dr6Ffo4h8?g_st=aw'
       },
       {
@@ -112,6 +127,9 @@
         address: '201 Victoria St #07-01, Bugis+, Singapore 188067',
         lat: 1.2993087,
         lng: 103.8543027,
+        dish: 'Live Show Venue',
+        description: '음식점보다는 공연/라이브쇼 공간. 일정 확인 후 가는 타입.',
+        photo: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/kxUKJTf6xK28N2fT7?g_st=aw'
       },
       {
@@ -120,6 +138,9 @@
         address: '531A Upper Cross St #02-66, Singapore 051531',
         lat: 1.28539,
         lng: 103.84584,
+        dish: 'Laksa',
+        description: '코코넛 베이스 국물에 해산물 감칠맛이 강한 싱가포르식 락사 대표 계열.',
+        photo: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/xbVuTJwATvwS5YhN6?g_st=aw'
       },
       {
@@ -128,6 +149,9 @@
         address: '531A Upper Cross St #02-48/49, Singapore 051531',
         lat: 1.28527,
         lng: 103.84600,
+        dish: 'Wanton Noodle',
+        description: '완탕과 차슈, 소스 비빈 면의 균형이 중요한 호커 스타일 완탕면.',
+        photo: 'https://images.unsplash.com/photo-1617622141573-6d2f14b9e8c4?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/7Y7qDcH4RCp6jFGDA?g_st=aw'
       },
       {
@@ -136,6 +160,9 @@
         address: '193, 195, 197 New Bridge Rd, Singapore 059425',
         lat: 1.2842257,
         lng: 103.8437033,
+        dish: 'Chinese Banquet-style Dishes',
+        description: '단품보다 여러 중국식 요리를 함께 먹는 테이블 중심 식당 느낌.',
+        photo: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/rqtLgMuK2L2Nfho67?g_st=aw'
       },
       {
@@ -144,6 +171,9 @@
         address: '78 Smith St, Singapore 058972',
         lat: 1.2831091,
         lng: 103.8429241,
+        dish: 'Soy Sauce Chicken Rice / Noodle',
+        description: '간장 치킨의 윤기와 짭짤달큰한 풍미가 핵심인 유명 호커 메뉴.',
+        photo: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80',
         url: 'https://maps.app.goo.gl/KRRcA214ixvks52Y7?g_st=aw'
       }
     ];
@@ -162,6 +192,9 @@
       item.style.font = 'inherit';
       item.innerHTML = `
         <strong>${index + 1}. ${place.emoji} ${place.name}</strong>
+        <img src="${place.photo}" alt="${place.name}" loading="lazy" />
+        <div class="dish">대표 메뉴: ${place.dish}</div>
+        <div class="desc">${place.description}</div>
         <div class="meta">${place.address}</div>
         <a href="${place.url}" target="_blank" rel="noopener noreferrer">원본 링크 열기</a>
       `;
@@ -219,6 +252,8 @@
         const marker = L.marker([lat, lng], { icon }).addTo(map);
         marker.bindPopup(`
           <div><span class="number-badge">${index + 1}</span><strong>${place.emoji} ${place.name}</strong></div>
+          <div style="margin:6px 0 4px;font-weight:600;">대표 메뉴: ${place.dish}</div>
+          <div style="margin:0 0 6px;color:#4b5563;">${place.description}</div>
           ${place.address}<br/>
           <a href="${place.url}" target="_blank" rel="noopener noreferrer">원본 링크</a>
         `);

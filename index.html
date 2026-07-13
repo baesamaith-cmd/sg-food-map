@@ -20,6 +20,9 @@
     .number-badge { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:999px; background:#111827; color:white; font-size:12px; font-weight:700; margin-right:8px; }
     #map { height: 100vh; width: 100%; }
     .note { margin-top: 14px; font-size: 12px; color: #777; line-height: 1.5; }
+    .toolbar { display: flex; gap: 8px; margin: 0 0 12px; }
+    .toolbar button { border: 1px solid #cbd5e1; background: rgba(255,255,255,0.92); border-radius: 10px; padding: 8px 10px; font-size: 12px; cursor: pointer; }
+    .toolbar button:hover { background: white; }
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100dvh; }
       .sidebar { border-right: none; border-bottom: 1px solid #e5e7eb; padding: 14px; max-height: 38dvh; }
@@ -56,6 +59,9 @@
     <aside class="sidebar">
       <h1>장소 링크 지도</h1>
       <p>보내준 링크들을 한 화면에 보기 좋게 정리한 지도입니다. 일부 좌표는 주소 기준 보정값을 넣었습니다.</p>
+      <div class="toolbar">
+        <button id="toggle-list" type="button">리스트 접기</button>
+      </div>
       <div id="list"></div>
       <div class="note">
         HaveFun Live Show는 음식점이 아니라 함께 전달된 링크 그대로 포함했습니다.<br/>
@@ -143,6 +149,8 @@
     ];
 
     const list = document.getElementById('list');
+    const sidebar = document.querySelector('.sidebar');
+    const toggleListButton = document.getElementById('toggle-list');
     const listItems = [];
     places.forEach((place, index) => {
       const item = document.createElement('button');
@@ -238,6 +246,35 @@
         }
       });
     });
+
+    toggleListButton.addEventListener('click', () => {
+      const collapsed = list.style.display === 'none';
+      list.style.display = collapsed ? '' : 'none';
+      document.querySelector('.note').style.display = collapsed ? '' : 'none';
+      toggleListButton.textContent = collapsed ? '리스트 접기' : '리스트 펼치기';
+      if (window.matchMedia('(max-width: 900px) and (orientation: landscape)').matches) {
+        sidebar.style.width = collapsed ? '' : '70px';
+        sidebar.style.minWidth = collapsed ? '' : '70px';
+        sidebar.querySelector('p').style.display = collapsed ? '' : 'none';
+      }
+      setTimeout(() => map.invalidateSize(), 150);
+    });
+
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude } = position.coords;
+        const userMarker = L.circleMarker([latitude, longitude], {
+          radius: 9,
+          color: '#2563eb',
+          weight: 2,
+          fillColor: '#60a5fa',
+          fillOpacity: 0.9
+        }).addTo(map);
+        userMarker.bindPopup('현재 위치');
+      }, () => {
+        console.log('geolocation denied or unavailable');
+      }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+    }
 
     const mobile = window.matchMedia('(max-width: 900px)').matches;
     map.fitBounds(bounds, { padding: mobile ? [24, 24] : [40, 40] });

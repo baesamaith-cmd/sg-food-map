@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>링크 장소 한 화면 지도</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .layout { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+    .sidebar { padding: 16px; overflow: auto; border-right: 1px solid #e5e7eb; background: #fafafa; }
+    .sidebar h1 { font-size: 18px; margin: 0 0 8px; }
+    .sidebar p { font-size: 13px; color: #555; margin: 0 0 16px; line-height: 1.5; }
+    .place { padding: 10px 12px; margin-bottom: 10px; border: 1px solid #e5e7eb; border-radius: 10px; background: white; }
+    .place strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .place .meta { font-size: 12px; color: #666; margin-bottom: 6px; }
+    .place a { font-size: 12px; color: #2563eb; text-decoration: none; word-break: break-all; }
+    #map { height: 100vh; width: 100%; }
+    .note { margin-top: 14px; font-size: 12px; color: #777; line-height: 1.5; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; grid-template-rows: 320px 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid #e5e7eb; }
+      #map { height: calc(100vh - 320px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>장소 링크 지도</h1>
+      <p>보내준 링크들을 한 화면 지도에 모아둔 임시 페이지입니다. 일부 좌표는 주소 기준 보정값을 넣었습니다.</p>
+      <div id="list"></div>
+      <div class="note">
+        HaveFun Live Show는 음식점이 아니라 함께 전달된 링크 그대로 포함했습니다.<br/>
+        필요하면 다음 단계에서 카테고리 색상, 경로, 거리순 정렬도 붙일 수 있어요.
+      </div>
+    </aside>
+    <main id="map"></main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const places = [
+      {
+        name: 'Zhi Wei Xian Zion Road Big Prawn Noodle',
+        address: '70 Zion Rd #01-04, Singapore 247792',
+        lat: 1.29216,
+        lng: 103.83138,
+        url: 'https://maps.app.goo.gl/yKcwgC6Q2yAiGeeQ6?g_st=aw'
+      },
+      {
+        name: 'No. 18 Zion Road Fried Kway Teow',
+        address: '70 Zion Rd #01-17, Singapore 247792',
+        lat: 1.29216,
+        lng: 103.83138,
+        url: 'https://maps.app.goo.gl/eraJyykXkcTS7XRg6?g_st=aw'
+      },
+      {
+        name: 'Shunli Ah Ma Lor Mee',
+        address: '85 Redhill Ln #01-07, Singapore 150085',
+        lat: 1.28784,
+        lng: 103.81811,
+        url: 'https://maps.app.goo.gl/Nd6F8prQqY9egWr88?g_st=aw'
+      },
+      {
+        name: 'Siti Nur Liyana Nasi Lemak',
+        address: '2 Adam Rd #01-14, Singapore 289876',
+        lat: 1.32446,
+        lng: 103.81402,
+        url: 'https://maps.app.goo.gl/kzJKLfL7dr6Ffo4h8?g_st=aw'
+      },
+      {
+        name: 'HaveFun Live Show (Bugis+)',
+        address: '201 Victoria St #07-01, Bugis+, Singapore 188067',
+        lat: 1.2993087,
+        lng: 103.8543027,
+        url: 'https://maps.app.goo.gl/kxUKJTf6xK28N2fT7?g_st=aw'
+      },
+      {
+        name: 'Famous Sungei Road Trishaw Laksa',
+        address: '531A Upper Cross St #02-66, Singapore 051531',
+        lat: 1.285331,
+        lng: 103.8459124,
+        url: 'https://maps.app.goo.gl/xbVuTJwATvwS5YhN6?g_st=aw'
+      },
+      {
+        name: 'Ji Ji Wanton Noodle Specialist',
+        address: '531A Upper Cross St #02-48/49, Singapore 051531',
+        lat: 1.285331,
+        lng: 103.8459124,
+        url: 'https://maps.app.goo.gl/7Y7qDcH4RCp6jFGDA?g_st=aw'
+      },
+      {
+        name: 'Oriental Chinese Restaurant',
+        address: '193, 195, 197 New Bridge Rd, Singapore 059425',
+        lat: 1.2842257,
+        lng: 103.8437033,
+        url: 'https://maps.app.goo.gl/rqtLgMuK2L2Nfho67?g_st=aw'
+      },
+      {
+        name: 'Liao Fan Hawker Chan (Chinatown)',
+        address: '78 Smith St, Singapore 058972',
+        lat: 1.2831091,
+        lng: 103.8429241,
+        url: 'https://maps.app.goo.gl/KRRcA214ixvks52Y7?g_st=aw'
+      }
+    ];
+
+    const list = document.getElementById('list');
+    places.forEach((place, index) => {
+      const item = document.createElement('div');
+      item.className = 'place';
+      item.innerHTML = `
+        <strong>${index + 1}. ${place.name}</strong>
+        <div class="meta">${place.address}</div>
+        <a href="${place.url}" target="_blank" rel="noopener noreferrer">원본 링크 열기</a>
+      `;
+      list.appendChild(item);
+    });
+
+    const map = L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const bounds = [];
+    places.forEach((place, index) => {
+      const marker = L.marker([place.lat, place.lng]).addTo(map);
+      marker.bindPopup(`
+        <strong>${index + 1}. ${place.name}</strong><br/>
+        ${place.address}<br/>
+        <a href="${place.url}" target="_blank" rel="noopener noreferrer">원본 링크</a>
+      `);
+      bounds.push([place.lat, place.lng]);
+    });
+
+    map.fitBounds(bounds, { padding: [40, 40] });
+  </script>
+</body>
+</html>

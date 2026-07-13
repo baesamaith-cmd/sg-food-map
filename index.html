@@ -30,6 +30,17 @@
       .place .meta, .place a { font-size: 11px; }
       #map { height: 62dvh; min-height: 420px; }
     }
+    @media (max-width: 900px) and (orientation: landscape) {
+      .layout { grid-template-columns: 300px 1fr; grid-template-rows: 1fr; }
+      .sidebar { border-right: 1px solid #e5e7eb; border-bottom: none; max-height: none; height: 100dvh; padding: 12px; }
+      .sidebar h1 { font-size: 17px; }
+      .sidebar p { font-size: 11px; margin-bottom: 12px; }
+      .place { padding: 9px 10px; margin-bottom: 7px; }
+      .place strong { font-size: 12px; }
+      .place .meta, .place a { font-size: 10px; }
+      .note { font-size: 10px; }
+      #map { height: 100dvh; min-height: 100dvh; }
+    }
     .place.is-active { border-color: #111827; box-shadow: 0 12px 28px rgba(17,24,39,0.14); }
     @media (max-width: 560px) {
       .layout { grid-template-rows: auto 1fr; }

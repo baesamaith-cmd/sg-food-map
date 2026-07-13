@@ -21,9 +21,21 @@
     #map { height: 100vh; width: 100%; }
     .note { margin-top: 14px; font-size: 12px; color: #777; line-height: 1.5; }
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; grid-template-rows: 320px 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid #e5e7eb; }
-      #map { height: calc(100vh - 320px); }
+      .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100dvh; }
+      .sidebar { border-right: none; border-bottom: 1px solid #e5e7eb; padding: 14px; max-height: 38dvh; }
+      .sidebar h1 { font-size: 18px; }
+      .sidebar p { font-size: 12px; }
+      .place { padding: 10px; margin-bottom: 8px; border-radius: 12px; }
+      .place strong { font-size: 13px; line-height: 1.4; }
+      .place .meta, .place a { font-size: 11px; }
+      #map { height: 62dvh; min-height: 420px; }
+    }
+    @media (max-width: 560px) {
+      .layout { grid-template-rows: auto 1fr; }
+      .sidebar { max-height: 34dvh; padding: 12px; }
+      .note { font-size: 11px; }
+      #map { height: 66dvh; min-height: 380px; }
+      .leaflet-control-zoom { margin-bottom: 76px !important; }
     }
   </style>
 </head>
@@ -155,7 +167,8 @@
       bounds.push([place.lat, place.lng]);
     });
 
-    map.fitBounds(bounds, { padding: [40, 40] });
+    const mobile = window.matchMedia('(max-width: 900px)').matches;
+    map.fitBounds(bounds, { padding: mobile ? [24, 24] : [40, 40] });
   </script>
 </body>
 </html>
